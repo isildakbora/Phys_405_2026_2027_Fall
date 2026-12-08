@@ -2043,7 +2043,8 @@ const ease7 = u => u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
           { draw: 'c3-curve', tex: 'Joined for every $p$: the likelihood $L(p) = \\binom{100}{62} p^{62} (1-p)^{38}$, the probability of the data as a function of $p$', dur: 1500 }) },
       { stage: 'Derive', show: ['c3-ph', 'c3-phl'], tex: 'The top of the curve: $dL/dp = 0$ gives $\\hat p = k/n = 0.62$' },
       { stage: 'Result', clear: true, ask: null, show: ['c3-p5', 'c3-p5d', 'c3-p5l', 'c3-p5v'], box: '$\\lambda = L(0.5)/L(0.62) = 0.0546$: the fair coin makes the data 18 times less likely than the best bias' },
-      { stage: 'Check', ok: '$\\ln \\lambda = 62 \\ln(0.5/0.62) + 38 \\ln(0.5/0.38)$ equals $-2.91$, and $e^{-2.91} = 0.0546$',
+      { stage: 'Check', tex: 'In the ratio $\\binom{100}{62}$ cancels: $\\lambda = \\dfrac{0.5^{62}\\, 0.5^{38}}{0.62^{62}\\, 0.38^{38}} = \\left(\\dfrac{0.5}{0.62}\\right)^{62} \\left(\\dfrac{0.5}{0.38}\\right)^{38}$. With $\\ln(a^b) = b \\ln a$: $\\ln \\lambda = 62 \\ln(0.5/0.62) + 38 \\ln(0.5/0.38)$',
+        ok: 'Heads: $62 \\times (-0.215) = -13.34$; tails: $38 \\times 0.274 = +10.43$. Sum $-2.91$, and $e^{-2.91} = 0.0546 = 0.00447/0.0820$',
         trap: '"The curve is the probability distribution of $p$": its area is $1/101 = 0.0099$, not 1; it is the probability of the data, not of $p$' },
     ],
   });
